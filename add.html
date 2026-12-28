@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
-<title>글자컷 관리</title>
+<title>Motion Reference 관리</title>
 <style>
 :root{--bg:#e8eaee;--ink:#14161a;--sub:#525866;--line:#c5c9d2;--on:#2446ff}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -240,7 +240,7 @@ function drawList() {
     const pick = el("select", { ariaLabel: "대표 움직임", onchange: e => { c.motion = e.target.value; if (c.motion && !c.tags.includes(c.motion)) c.tags = ALL.filter(x => x === c.motion || c.tags.includes(x)); touch(); drawList(); } },
       el("option", { value: "", textContent: "기타" }), ...MOTIONS.map(m => el("option", { value: m, textContent: m })));
     pick.value = c.motion || "";
-    const words = el("input", { value: c.text || "", ariaLabel: "썸네일 문구", placeholder: "썸네일 문구", maxLength: 80, oninput: e => { c.text = e.target.value; touch(); } });
+    const words = el("input", { value: c.text || "", ariaLabel: "화면 문구", placeholder: "화면 문구", maxLength: 80, oninput: e => { c.text = e.target.value; touch(); } });
     const chips = el("div", { className: "chips", hidden: true }, ...ALL.map(t => el("button", { textContent: t, ariaPressed: String(c.tags.includes(t)), onclick: e => {
       c.tags = c.tags.includes(t) ? c.tags.filter(x => x !== t) : ALL.filter(x => x === t || c.tags.includes(x));
       e.target.ariaPressed = String(c.tags.includes(t)); tagBtn.textContent = label(); touch(); } })));

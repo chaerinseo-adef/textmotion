@@ -3,54 +3,60 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>글자컷</title>
-<meta name="description" content="움직임으로 찾는 텍스트 애니메이션 레퍼런스">
+<title>Motion Reference</title>
+<meta name="description" content="움직임과 해시태그로 찾는 텍스트 애니메이션 레퍼런스">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#e8eaee;--ink:#14161a;--sub:#525866;--line:#c5c9d2;--on:#2446ff}
+:root{--bg:#fff;--ink:#14161a;--sub:#5b6170;--soft:#f0f2f5;--line:#dcdfe6;--on:#2446ff}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-a{color:inherit}
-header{padding:28px 28px 16px;display:flex;gap:20px;align-items:center;justify-content:space-between}
-h1{font-size:34px;line-height:1.1;font-weight:850;letter-spacing:-.04em;margin:0}
-input{width:min(320px,55vw);font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--on);outline-offset:2px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 22px;padding:0 28px;overflow-x:auto}
-nav button{flex:none;border:0;background:none;padding:13px 0;font-size:17px;color:var(--sub);border-bottom:3px solid transparent}
-nav button:focus-visible{outline-offset:-3px}
-nav button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--on)}nav span{font-size:14px;margin-left:5px;font-weight:400;color:var(--sub)}
-main{padding:0 28px 72px}
-.more{margin:16px 0 0}.more summary{cursor:pointer;color:var(--sub);width:max-content}
-.axis{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.axis b{font-weight:400;font-size:14px;color:var(--sub);width:44px}
-.chip{font-size:14px;border:1px solid var(--line);background:none;border-radius:6px;padding:4px 10px}.chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
-h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:36px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px 16px}
-.stage{position:relative;aspect-ratio:16/9;min-height:200px;width:100%;overflow:hidden;border-radius:4px;background:#000;container-type:inline-size}
-.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;display:grid;place-content:center;text-align:center;font-weight:800;line-height:1.15;letter-spacing:-.03em;white-space:nowrap}
-.thumb:focus-visible{outline-offset:-5px}
-.name{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 0 0;font-weight:600;line-height:1.35}
-.src{margin:1px 0 0;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.err{position:absolute;inset:0;display:grid;place-content:center;color:#fff;padding:16px;text-align:center}
+header{padding:24px 32px 18px;display:flex;gap:24px;align-items:center;justify-content:space-between}
+h1{font-size:30px;line-height:1.1;font-weight:850;letter-spacing:-.035em;margin:0}h1 a{color:inherit;text-decoration:none}
+input{width:min(420px,50vw);font:inherit;padding:11px 16px;border:1px solid transparent;border-radius:8px;background:var(--soft);color:inherit}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:0 32px 12px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px;scrollbar-width:none}
+#tabs button{flex:none;padding:9px 16px;border-radius:8px;background:var(--soft);font-weight:600}
+#tabs button:hover{background:#e3e6ec}#tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#tabs span,.tag span{font-weight:400;opacity:.65;margin-left:6px;font-size:14px}
+#hash{margin-top:6px;gap:4px 16px}
+.tag{flex:none;color:var(--sub);font-size:15px;padding:3px 0;border-radius:3px}.tag:hover{color:var(--on)}
+.tag[aria-pressed=true]{color:var(--on);font-weight:700}
+main{padding:18px 32px 80px}
+.status{display:flex;gap:16px;align-items:center;min-height:32px;margin-bottom:14px;color:var(--sub);font-size:15px}
+.status p{margin:0}.status button{text-decoration:underline;text-underline-offset:3px}.status button:hover{color:var(--ink)}#view{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,356px),1fr));gap:32px 20px}
+h2{font-size:22px;font-weight:750;letter-spacing:-.02em;margin:0 0 14px}section+section{margin-top:48px}
+.stage{position:relative;aspect-ratio:16/9;min-height:200px;width:100%;overflow:hidden;border-radius:8px;background:#0d0f13}
+.thumb,.thumb img{position:absolute;inset:0;width:100%;height:100%}.thumb img{object-fit:cover}
+.thumb:focus-visible{outline-offset:-4px}
+.yt-box{position:absolute;inset:0;visibility:hidden}.yt-box.on{visibility:visible}.yt-box iframe{width:100%;height:100%;border:0;display:block}
+.name{display:block;width:100%;text-align:left;font-weight:650;font-size:17px;line-height:1.35;margin-top:11px}.name:hover{text-decoration:underline;text-underline-offset:3px}
+.src{margin:2px 0 0;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:5px}.tags .tag{color:var(--on);font-size:14px}.tags .tag:hover{text-decoration:underline;text-underline-offset:3px}
+.err{position:absolute;inset:0;display:grid;place-content:center;color:#fff;padding:16px;text-align:center;background:#0d0f13}
 .empty{padding:64px 0;color:var(--sub)}
-dialog{width:min(1120px,calc(100vw - 32px),calc((100vh - 230px)*16/9));min-width:min(100vw - 32px,420px);max-width:none;max-height:none;border:0;border-radius:8px;padding:0;background:#fff;color:var(--ink)}
-dialog::backdrop{background:#0b0d12d9}dialog .stage{border-radius:0}
-.info{padding:18px 22px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:start}
-.info h3{font-size:22px;line-height:1.3;margin:0 0 4px}.info p{margin:0;color:var(--sub)}
-.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.act button,.yt{border:1px solid var(--line);background:none;border-radius:6px;padding:8px 13px;text-decoration:none;font-size:15px}
-.act button:hover{border-color:var(--ink)}.act button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.yt{background:var(--on);border-color:var(--on);color:#fff;font-weight:600;text-align:center}
-.wide{grid-column:1/-1;justify-content:space-between}
-@media(max-width:700px){header{padding:20px 16px 12px}h1{font-size:28px}nav{padding:0 16px}main{padding:0 16px 48px}.info{grid-template-columns:minmax(0,1fr);padding:16px}}
+dialog{width:min(1080px,calc(100vw - 32px),max(420px,calc((100vh - 330px)*16/9)));max-width:none;max-height:calc(100vh - 32px);overflow:auto;border:0;border-radius:12px;padding:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0b0d12d9}dialog>.stage{border-radius:0}
+.info{padding:18px 24px 24px}.top{display:flex;gap:20px;justify-content:space-between;align-items:start}
+.info h3{font-size:23px;line-height:1.3;margin:0 0 3px;letter-spacing:-.02em}.info p{margin:0;color:var(--sub);font-size:15px}
+.yt{flex:none;background:var(--on);color:#fff;font-weight:600;border-radius:8px;padding:10px 16px;text-decoration:none}.info .tag{font-size:15px}
+.act{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}.act div{display:flex;gap:6px}
+.act button{background:var(--soft);border-radius:8px;padding:8px 13px;font-size:15px}.act button:hover{background:#e3e6ec}.act button[aria-pressed=true]{background:var(--ink);color:#fff}.act button:disabled{opacity:.4;cursor:default}
+.info h4{font-size:16px;margin:22px 0 10px}.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rel button{text-align:left;font-size:14px;line-height:1.35}.rel i{position:relative;display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#0d0f13;margin-bottom:6px}.rel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){header{padding:18px 16px 12px;flex-direction:column;align-items:stretch;gap:12px}h1{font-size:26px}input{width:100%}.bar{padding:0 16px 10px}main{padding:14px 16px 56px}.info{padding:16px}.top{flex-direction:column;gap:12px}.yt{width:100%;text-align:center}.rel{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><h1>글자컷</h1><input id="q" type="search" placeholder="움직임, 문구, 제목 검색" aria-label="움직임, 문구, 제목 검색"></header>
-<nav id="tabs" aria-label="움직임"></nav>
-<main><details class="more" id="more"><summary>세부 필터</summary><div id="axes"></div></details><div id="out"></div></main>
+<header><h1><a href="./">Motion Reference</a></h1><input id="q" type="search" placeholder="움직임, 문구, 채널 검색" aria-label="움직임, 문구, 채널 검색"></header>
+<div class="bar"><nav class="scroll" id="tabs" aria-label="움직임"></nav><div class="scroll" id="hash" role="group" aria-label="해시태그"></div></div>
+<main><div class="status"><p id="count" role="status"></p><button id="reset" hidden>필터 지우기</button><button id="view"></button></div><div id="out"></div></main>
 <dialog id="big" aria-labelledby="bt"><div class="stage" id="bs"></div>
-  <div class="info"><div><h3 id="bt"></h3><p id="bp"></p></div><a class="yt" id="by" target="_blank" rel="noopener">유튜브에서 보기</a>
-  <div class="act wide"><div class="act" id="speed"></div><div class="act"><button id="prev">이전 컷</button><button id="next">다음 컷</button><button id="close">닫기</button></div></div></div>
+  <div class="info"><div class="top"><div><h3 id="bt"></h3><p id="bp"></p><div class="tags" id="bh"></div></div><a class="yt" id="by" target="_blank" rel="noopener">유튜브에서 보기</a></div>
+  <div class="act"><div id="speed"></div><div><button id="prev">이전</button><button id="next">다음</button><button id="close">닫기</button></div></div>
+  <div id="relbox"><h4>비슷한 움직임</h4><div class="rel" id="rel"></div></div></div>
 </dialog>
 <script src="tags.js"></script>
 <script>
@@ -62,10 +68,12 @@ const link = c => `https://www.youtube.com/watch?v=${c.videoId}&t=${Math.floor(c
 const name = c => c.memo || c.text || c.title || "제목 없음";
 const main = c => MOTIONS.includes(c.motion) ? c.motion : MOTIONS.find(m => c.tags.includes(m)) || "기타";
 const inMotion = (c, m) => main(c) === m || c.tags.includes(m);
+const tagsOf = c => [...new Set([main(c), ...c.tags])].filter(t => t !== "기타");
+const hashText = t => "#" + t.replace(/[\s·]/g, "");
 const ps = new URLSearchParams(location.hash.slice(1));
-let clips = [], shown = [], tab = ps.get("motion") || "";
+let clips = [], shown = [], tab = ps.get("motion") || "", grouped = ps.get("view") === "group";
 const on = new Set((ps.get("tags") || "").split(",").filter(Boolean));
-$("q").value = ps.get("q") || ""; $("more").open = on.size > 0;
+$("q").value = ps.get("q") || "";
 
 /* ---------- 재생: 유튜브 공식 플레이어를 한 번에 하나만 ---------- */
 let api, active = null, rate = 1;
@@ -85,7 +93,8 @@ async function play(c, stage, big) {
   const fail = m => active === me && stage.replaceChildren(el("div", { className: "err", textContent: m }));
   try { await loadApi(); } catch { return fail("유튜브 플레이어를 불러오지 못했어요."); }
   if (active !== me) return;
-  const slot = el("div"); stage.replaceChildren(slot);
+  const slot = el("div"), box = el("div", { className: "yt-box" }, slot); stage.append(box);
+  const reveal = () => box.classList.add("on"); setTimeout(reveal, big ? 0 : 1500);
   me.player = new YT.Player(slot, { width: "100%", height: "100%", videoId: c.videoId,
     playerVars: { autoplay: 1, mute: 1, controls: big ? 1 : 0, playsinline: 1, rel: 0, start: Math.floor(c.start) },
     events: {
@@ -95,44 +104,35 @@ async function play(c, stage, big) {
         const tick = () => { if (active !== me) return; const t = p.getCurrentTime(); if (t >= c.end || t < c.start - 1) p.seekTo(c.start, true); me.raf = requestAnimationFrame(tick); };
         tick();
       },
-      onStateChange: e => { if (active === me && e.data === 0) { e.target.seekTo(c.start, true); e.target.playVideo(); } },
+      onStateChange: e => { if (e.data === 1) reveal(); if (active === me && e.data === 0) { e.target.seekTo(c.start, true); e.target.playVideo(); } },
       onError: () => fail("이 영상은 여기서 재생할 수 없어요. 유튜브에서 확인해 주세요."),
     } });
 }
 // 재생 중인 카드(유튜브 플레이어)를 클릭하면 크게 보기
 addEventListener("blur", () => setTimeout(() => { if (active && !active.big && active.stage.contains(document.activeElement)) open(active.c); }));
 
-/* ---------- 텍스트 썸네일: 컷의 문구와 색으로 화면에 꽉 차게 조판 ---------- */
-const ctx = document.createElement("canvas").getContext("2d");
-function lay(text) {
-  ctx.font = `800 100px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
-  const w = s => ctx.measureText(s).width / 100;
-  let words = text.split(/\s+/); if (words.length === 1 && text.length > 10) words = text.match(/.{1,6}/gu);
-  let best = { size: 0 };
-  for (let n = 1; n <= Math.min(4, words.length); n++) {
-    const cap = Math.max(w(words.join(" ")) / n, ...words.map(w)) * 1.08, lines = [];
-    for (const x of words) { const l = lines.at(-1); l !== undefined && w(`${l} ${x}`) <= cap ? lines[lines.length - 1] = `${l} ${x}` : lines.push(x); }
-    const size = Math.min(82 / Math.max(...lines.map(w)), 42 / (lines.length * 1.15), 24);
-    if (size > best.size) best = { size, lines };
-  }
-  return best;
+/* ---------- 유튜브 썸네일 ---------- */
+// 영상의 첫 컷은 대표 썸네일, 나머지는 유튜브가 만든 25/50/75% 지점 이미지 중 가까운 것
+function picture(c) {
+  const base = `https://i.ytimg.com/vi/${c.videoId}/`, same = clips.filter(x => x.videoId === c.videoId).sort((a, b) => a.start - b.start);
+  const near = Math.min(3, Math.max(1, Math.round(c.start / (c.duration || c.end) * 4)));
+  const list = [...(same[0] === c ? ["maxresdefault"] : [`hq${near}`]), "hqdefault"];
+  const img = el("img", { alt: "", loading: "lazy" });
+  const next = () => { const n = list.shift(); if (n) img.src = `${base}${n}.jpg`; };
+  img.onerror = next; img.onload = () => { if (img.naturalWidth <= 120) next(); }; // 없는 크기면 회색 120px 이미지가 옴
+  next(); return img;
 }
-const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
-function thumb(c) {
-  const hex = v => /^#[0-9a-f]{6}$/i.test(v || "");
-  let bg = hex(c.bg) ? c.bg : "#14161a", fg = hex(c.fg) ? c.fg : "#ffffff";
-  const a = lum(bg), b = lum(fg); if ((Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 2.5) fg = a > .3 ? "#14161a" : "#ffffff";
-  const t = [...(c.text || c.memo || c.title || "").trim()].slice(0, 48).join("") || "텍스트", { size, lines } = lay(t);
-  const e = el("button", { className: "thumb", ariaLabel: `${name(c)} 크게 보기`, onclick: () => open(c) }, ...lines.map(l => el("div", { textContent: l })));
-  e.style.cssText = `background:${bg};color:${fg};font-size:${size.toFixed(2)}cqw`;
-  return e;
+function hashes(c, after) {
+  return tagsOf(c).map(t => el("button", { className: "tag", textContent: hashText(t), onclick: () => { after?.(); pick(t); } }));
 }
+function pick(t) { $("q").value = ""; on.clear(); tab = ""; MOTIONS.includes(t) ? tab = t : on.add(t); draw(); scrollTo(0, 0); }
 function card(c) {
-  let timer; const stage = el("div", { className: "stage" }, thumb(c));
-  const art = el("article", {}, stage, el("button", { className: "name", textContent: name(c), onclick: () => open(c) }), el("p", { className: "src", textContent: c.channel || c.title }));
+  let timer; const stage = el("div", { className: "stage" }, el("button", { className: "thumb", ariaLabel: `${name(c)} 크게 보기`, onclick: () => open(c) }, picture(c)));
+  const art = el("article", {}, stage, el("button", { className: "name", textContent: name(c), onclick: () => open(c) }),
+    el("p", { className: "src", textContent: [c.text && `“${c.text}”`, c.channel || c.title].filter(Boolean).join("  ") }), el("div", { className: "tags" }, ...hashes(c)));
   if (matchMedia("(hover:hover)").matches) {
-    art.onpointerenter = () => { timer = setTimeout(() => !$("big").open && play(c, stage), 150); };
-    art.onpointerleave = () => { clearTimeout(timer); if (active?.stage === stage) stop(); };
+    stage.onpointerenter = () => { timer = setTimeout(() => !$("big").open && play(c, stage), 150); };
+    stage.onpointerleave = () => { clearTimeout(timer); if (active?.stage === stage) stop(); };
   }
   return art;
 }
@@ -142,10 +142,15 @@ let cur = null;
 function open(c) {
   stop(); cur = c;
   $("bt").textContent = name(c); $("by").href = link(c);
-  $("bp").textContent = [c.channel, c.title, `${fmt(c.start)}부터 ${(c.end - c.start).toFixed(1)}초`, c.tags.join(", ")].filter(Boolean).join(" / ");
+  $("bp").textContent = [c.text && `“${c.text}”`, c.channel, c.title, `${fmt(c.start)}부터 ${(c.end - c.start).toFixed(1)}초`].filter(Boolean).join(" / ");
+  $("bh").replaceChildren(...hashes(c, () => $("big").close()));
   const i = shown.indexOf(c); $("prev").disabled = i <= 0; $("next").disabled = i < 0 || i >= shown.length - 1;
+  const mine = tagsOf(c), score = x => tagsOf(x).filter(t => mine.includes(t)).length + (main(x) === main(c) ? 3 : 0);
+  const rel = clips.filter(x => x !== c && inMotion(x, main(c))).sort((a, b) => score(b) - score(a)).slice(0, 4);
+  $("relbox").hidden = !rel.length;
+  $("rel").replaceChildren(...rel.map(x => el("button", { onclick: () => open(x) }, el("i", {}, picture(x)), name(x))));
   if (!$("big").open) $("big").showModal();
-  $("bs").replaceChildren(); play(c, $("bs"), true);
+  $("big").scrollTop = 0; $("bs").replaceChildren(); play(c, $("bs"), true);
 }
 const step = d => { const n = shown[shown.indexOf(cur) + d]; if (n) open(n); };
 $("prev").onclick = () => step(-1); $("next").onclick = () => step(1); $("close").onclick = () => $("big").close();
@@ -158,20 +163,28 @@ $("speed").append(...[1, .5, .25].map(r => el("button", { textContent: `${r}배�
 /* ---------- 목록 ---------- */
 function draw() {
   stop();
-  const q = $("q").value.trim().toLowerCase(), groups = OTHER.map(a => a.tags.filter(t => on.has(t))).filter(g => g.length);
-  const pool = clips.filter(c => groups.every(g => g.some(t => c.tags.includes(t))) && (!q || [c.memo, c.text, c.title, c.channel, main(c), ...c.tags].join(" ").toLowerCase().includes(q)));
-  const cats = [...MOTIONS, "기타"].map(m => [m, pool.filter(c => inMotion(c, m))]).filter(([m, l]) => l.length || m === tab);
+  const q = $("q").value.trim().toLowerCase().replace(/^#/, "");
+  const match = (c, tags) => OTHER.every(a => { const g = a.tags.filter(t => tags.has(t)); return !g.length || g.some(t => c.tags.includes(t)); }); // 같은 종류는 또는, 다른 종류는 그리고
+  const found = clips.filter(c => !q || [c.memo, c.text, c.title, c.channel, ...tagsOf(c).flatMap(t => [t, hashText(t)])].join(" ").toLowerCase().includes(q));
+  const pool = found.filter(c => match(c, on)), cats = [...MOTIONS, "기타"].map(m => [m, pool.filter(c => inMotion(c, m))]).filter(([m, l]) => l.length || m === tab);
   $("tabs").replaceChildren(...[["", pool], ...cats].map(([m, l]) => el("button", { ariaPressed: String(m === tab), onclick: () => { tab = m; draw(); scrollTo(0, 0); } }, m || "전체", el("span", { textContent: l.length }))));
-  document.querySelectorAll("#axes .chip").forEach(b => b.ariaPressed = String(on.has(b.textContent)));
-  const secs = tab ? cats.filter(([m]) => m === tab) : cats.map(([m]) => [m, pool.filter(c => main(c) === m)]);
+  const inTab = found.filter(c => !tab || inMotion(c, tab));
+  $("hash").replaceChildren(...OTHER.flatMap(a => a.tags).map(t => [t, inTab.filter(c => c.tags.includes(t)).length]).filter(([t, n]) => n || on.has(t)).sort((a, b) => b[1] - a[1])
+    .map(([t, n]) => el("button", { className: "tag", ariaPressed: String(on.has(t)), onclick: () => { on.has(t) ? on.delete(t) : on.add(t); draw(); } }, hashText(t), el("span", { textContent: n }))));
+  const hit = inTab.filter(c => match(c, on)), split = grouped && !tab;
+  const secs = split ? [...MOTIONS, "기타"].map(m => [m, hit.filter(c => main(c) === m)]).filter(s => s[1].length) : [["", hit]];
   shown = secs.flatMap(s => s[1]);
-  $("out").replaceChildren(...(shown.length ? secs.filter(s => s[1].length).map(([m, l]) => el("section", {}, el("h2", { textContent: m }), el("div", { className: "grid" }, ...l.map(card))))
-    : [el("p", { className: "empty", textContent: clips.length ? "맞는 컷이 없어요. 필터나 검색어를 줄여 보세요." : "아직 컷이 없어요." })]));
-  const p = new URLSearchParams(); if (tab) p.set("motion", tab); if (on.size) p.set("tags", [...on].join(",")); if (q) p.set("q", q);
+  $("count").textContent = `컷 ${shown.length}개`; $("reset").hidden = !on.size && !q && !tab;
+  $("view").hidden = !!tab || !shown.length; $("view").textContent = grouped ? "한 번에 보기" : "움직임별로 묶어 보기";
+  const grid = l => el("div", { className: "grid" }, ...l.map(card));
+  $("out").replaceChildren(...(shown.length ? secs.map(([m, l]) => m ? el("section", {}, el("h2", { textContent: m }), grid(l)) : grid(l))
+    : [el("p", { className: "empty", textContent: clips.length ? "맞는 컷이 없어요. 해시태그나 검색어를 줄여 보세요." : "아직 컷이 없어요." })]));
+  const p = new URLSearchParams(); if (tab) p.set("motion", tab); if (on.size) p.set("tags", [...on].join(",")); if (q) p.set("q", q); if (grouped) p.set("view", "group");
   history.replaceState(null, "", p.size ? `#${p}` : location.pathname + location.search);
 }
-for (const a of OTHER) $("axes").append(el("div", { className: "axis" }, el("b", { textContent: a.name }), ...a.tags.map(t => el("button", { className: "chip", textContent: t, onclick: () => { on.has(t) ? on.delete(t) : on.add(t); draw(); } }))));
 $("q").oninput = draw;
+$("reset").onclick = () => { on.clear(); tab = ""; $("q").value = ""; draw(); };
+$("view").onclick = () => { grouped = !grouped; draw(); };
 if (location.protocol === "file:") $("out").textContent = "파일을 직접 열면 재생되지 않아요. 웹에 올린 주소로 열어 주세요.";
 else fetch("clips.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
   clips = d.filter(c => /^[\w-]{11}$/.test(c.videoId) && c.end > c.start && Array.isArray(c.tags)); draw();
