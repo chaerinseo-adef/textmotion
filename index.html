@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>글자컷</title>
+<meta name="description" content="움직임으로 찾는 텍스트 애니메이션 레퍼런스">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#e8eaee;--ink:#14161a;--sub:#525866;--line:#c5c9d2;--on:#2446ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+a{color:inherit}
+header{padding:28px 28px 16px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+h1{font-size:34px;line-height:1.1;font-weight:850;letter-spacing:-.04em;margin:0}
+input{width:min(320px,55vw);font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px 22px;padding:0 28px;overflow-x:auto}
+nav button{flex:none;border:0;background:none;padding:13px 0;font-size:17px;color:var(--sub);border-bottom:3px solid transparent}
+nav button:focus-visible{outline-offset:-3px}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--on)}nav span{font-size:14px;margin-left:5px;font-weight:400;color:var(--sub)}
+main{padding:0 28px 72px}
+.more{margin:16px 0 0}.more summary{cursor:pointer;color:var(--sub);width:max-content}
+.axis{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.axis b{font-weight:400;font-size:14px;color:var(--sub);width:44px}
+.chip{font-size:14px;border:1px solid var(--line);background:none;border-radius:6px;padding:4px 10px}.chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
+h2{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:36px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px 16px}
+.stage{position:relative;aspect-ratio:16/9;min-height:200px;width:100%;overflow:hidden;border-radius:4px;background:#000;container-type:inline-size}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;display:grid;place-content:center;text-align:center;font-weight:800;line-height:1.15;letter-spacing:-.03em;white-space:nowrap}
+.thumb:focus-visible{outline-offset:-5px}
+.name{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 0 0;font-weight:600;line-height:1.35}
+.src{margin:1px 0 0;font-size:14px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.err{position:absolute;inset:0;display:grid;place-content:center;color:#fff;padding:16px;text-align:center}
+.empty{padding:64px 0;color:var(--sub)}
+dialog{width:min(1120px,calc(100vw - 32px),calc((100vh - 230px)*16/9));min-width:min(100vw - 32px,420px);max-width:none;max-height:none;border:0;border-radius:8px;padding:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#0b0d12d9}dialog .stage{border-radius:0}
+.info{padding:18px 22px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:start}
+.info h3{font-size:22px;line-height:1.3;margin:0 0 4px}.info p{margin:0;color:var(--sub)}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.act button,.yt{border:1px solid var(--line);background:none;border-radius:6px;padding:8px 13px;text-decoration:none;font-size:15px}
+.act button:hover{border-color:var(--ink)}.act button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.yt{background:var(--on);border-color:var(--on);color:#fff;font-weight:600;text-align:center}
+.wide{grid-column:1/-1;justify-content:space-between}
+@media(max-width:700px){header{padding:20px 16px 12px}h1{font-size:28px}nav{padding:0 16px}main{padding:0 16px 48px}.info{grid-template-columns:minmax(0,1fr);padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>글자컷</h1><input id="q" type="search" placeholder="움직임, 문구, 제목 검색" aria-label="움직임, 문구, 제목 검색"></header>
+<nav id="tabs" aria-label="움직임"></nav>
+<main><details class="more" id="more"><summary>세부 필터</summary><div id="axes"></div></details><div id="out"></div></main>
+<dialog id="big" aria-labelledby="bt"><div class="stage" id="bs"></div>
+  <div class="info"><div><h3 id="bt"></h3><p id="bp"></p></div><a class="yt" id="by" target="_blank" rel="noopener">유튜브에서 보기</a>
+  <div class="act wide"><div class="act" id="speed"></div><div class="act"><button id="prev">이전 컷</button><button id="next">다음 컷</button><button id="close">닫기</button></div></div></div>
+</dialog>
+<script src="tags.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const MOTIONS = TAG_AXES.find(a => a.key === "motion").tags, OTHER = TAG_AXES.filter(a => a.key !== "motion");
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const link = c => `https://www.youtube.com/watch?v=${c.videoId}&t=${Math.floor(c.start)}s`;
+const name = c => c.memo || c.text || c.title || "제목 없음";
+const main = c => MOTIONS.includes(c.motion) ? c.motion : MOTIONS.find(m => c.tags.includes(m)) || "기타";
+const inMotion = (c, m) => main(c) === m || c.tags.includes(m);
+const ps = new URLSearchParams(location.hash.slice(1));
+let clips = [], shown = [], tab = ps.get("motion") || "";
+const on = new Set((ps.get("tags") || "").split(",").filter(Boolean));
+$("q").value = ps.get("q") || ""; $("more").open = on.size > 0;
+
+/* ---------- 재생: 유튜브 공식 플레이어를 한 번에 하나만 ---------- */
+let api, active = null, rate = 1;
+const loadApi = () => api ||= new Promise((ok, no) => {
+  window.onYouTubeIframeAPIReady = ok;
+  document.head.append(el("script", { src: "https://www.youtube.com/iframe_api", onerror: () => { api = null; no(); } }));
+});
+function stop() {
+  if (!active) return;
+  const a = active; active = null; cancelAnimationFrame(a.raf);
+  try { a.player?.destroy(); } catch {}
+  a.stage.replaceChildren(...a.idle);
+}
+async function play(c, stage, big) {
+  stop();
+  const me = active = { c, stage, big, idle: [...stage.childNodes], raf: 0, player: null };
+  const fail = m => active === me && stage.replaceChildren(el("div", { className: "err", textContent: m }));
+  try { await loadApi(); } catch { return fail("유튜브 플레이어를 불러오지 못했어요."); }
+  if (active !== me) return;
+  const slot = el("div"); stage.replaceChildren(slot);
+  me.player = new YT.Player(slot, { width: "100%", height: "100%", videoId: c.videoId,
+    playerVars: { autoplay: 1, mute: 1, controls: big ? 1 : 0, playsinline: 1, rel: 0, start: Math.floor(c.start) },
+    events: {
+      onReady: ({ target: p }) => {
+        if (active !== me) return;
+        p.mute(); p.setPlaybackRate(big ? rate : 1); p.seekTo(c.start, true); p.playVideo();
+        const tick = () => { if (active !== me) return; const t = p.getCurrentTime(); if (t >= c.end || t < c.start - 1) p.seekTo(c.start, true); me.raf = requestAnimationFrame(tick); };
+        tick();
+      },
+      onStateChange: e => { if (active === me && e.data === 0) { e.target.seekTo(c.start, true); e.target.playVideo(); } },
+      onError: () => fail("이 영상은 여기서 재생할 수 없어요. 유튜브에서 확인해 주세요."),
+    } });
+}
+// 재생 중인 카드(유튜브 플레이어)를 클릭하면 크게 보기
+addEventListener("blur", () => setTimeout(() => { if (active && !active.big && active.stage.contains(document.activeElement)) open(active.c); }));
+
+/* ---------- 텍스트 썸네일: 컷의 문구와 색으로 화면에 꽉 차게 조판 ---------- */
+const ctx = document.createElement("canvas").getContext("2d");
+function lay(text) {
+  ctx.font = `800 100px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
+  const w = s => ctx.measureText(s).width / 100;
+  let words = text.split(/\s+/); if (words.length === 1 && text.length > 10) words = text.match(/.{1,6}/gu);
+  let best = { size: 0 };
+  for (let n = 1; n <= Math.min(4, words.length); n++) {
+    const cap = Math.max(w(words.join(" ")) / n, ...words.map(w)) * 1.08, lines = [];
+    for (const x of words) { const l = lines.at(-1); l !== undefined && w(`${l} ${x}`) <= cap ? lines[lines.length - 1] = `${l} ${x}` : lines.push(x); }
+    const size = Math.min(82 / Math.max(...lines.map(w)), 42 / (lines.length * 1.15), 24);
+    if (size > best.size) best = { size, lines };
+  }
+  return best;
+}
+const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+function thumb(c) {
+  const hex = v => /^#[0-9a-f]{6}$/i.test(v || "");
+  let bg = hex(c.bg) ? c.bg : "#14161a", fg = hex(c.fg) ? c.fg : "#ffffff";
+  const a = lum(bg), b = lum(fg); if ((Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 2.5) fg = a > .3 ? "#14161a" : "#ffffff";
+  const t = [...(c.text || c.memo || c.title || "").trim()].slice(0, 48).join("") || "텍스트", { size, lines } = lay(t);
+  const e = el("button", { className: "thumb", ariaLabel: `${name(c)} 크게 보기`, onclick: () => open(c) }, ...lines.map(l => el("div", { textContent: l })));
+  e.style.cssText = `background:${bg};color:${fg};font-size:${size.toFixed(2)}cqw`;
+  return e;
+}
+function card(c) {
+  let timer; const stage = el("div", { className: "stage" }, thumb(c));
+  const art = el("article", {}, stage, el("button", { className: "name", textContent: name(c), onclick: () => open(c) }), el("p", { className: "src", textContent: c.channel || c.title }));
+  if (matchMedia("(hover:hover)").matches) {
+    art.onpointerenter = () => { timer = setTimeout(() => !$("big").open && play(c, stage), 150); };
+    art.onpointerleave = () => { clearTimeout(timer); if (active?.stage === stage) stop(); };
+  }
+  return art;
+}
+
+/* ---------- 크게 보기 ---------- */
+let cur = null;
+function open(c) {
+  stop(); cur = c;
+  $("bt").textContent = name(c); $("by").href = link(c);
+  $("bp").textContent = [c.channel, c.title, `${fmt(c.start)}부터 ${(c.end - c.start).toFixed(1)}초`, c.tags.join(", ")].filter(Boolean).join(" / ");
+  const i = shown.indexOf(c); $("prev").disabled = i <= 0; $("next").disabled = i < 0 || i >= shown.length - 1;
+  if (!$("big").open) $("big").showModal();
+  $("bs").replaceChildren(); play(c, $("bs"), true);
+}
+const step = d => { const n = shown[shown.indexOf(cur) + d]; if (n) open(n); };
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1); $("close").onclick = () => $("big").close();
+$("big").onclose = () => { if (active?.big) stop(); };
+$("big").onclick = e => { if (e.target === $("big")) $("big").close(); };
+$("big").onkeydown = e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); };
+$("speed").append(...[1, .5, .25].map(r => el("button", { textContent: `${r}배속`, ariaPressed: String(r === 1), onclick: e => {
+  rate = r; [...$("speed").children].forEach(b => b.ariaPressed = String(b === e.target)); active?.player?.setPlaybackRate?.(r); } })));
+
+/* ---------- 목록 ---------- */
+function draw() {
+  stop();
+  const q = $("q").value.trim().toLowerCase(), groups = OTHER.map(a => a.tags.filter(t => on.has(t))).filter(g => g.length);
+  const pool = clips.filter(c => groups.every(g => g.some(t => c.tags.includes(t))) && (!q || [c.memo, c.text, c.title, c.channel, main(c), ...c.tags].join(" ").toLowerCase().includes(q)));
+  const cats = [...MOTIONS, "기타"].map(m => [m, pool.filter(c => inMotion(c, m))]).filter(([m, l]) => l.length || m === tab);
+  $("tabs").replaceChildren(...[["", pool], ...cats].map(([m, l]) => el("button", { ariaPressed: String(m === tab), onclick: () => { tab = m; draw(); scrollTo(0, 0); } }, m || "전체", el("span", { textContent: l.length }))));
+  document.querySelectorAll("#axes .chip").forEach(b => b.ariaPressed = String(on.has(b.textContent)));
+  const secs = tab ? cats.filter(([m]) => m === tab) : cats.map(([m]) => [m, pool.filter(c => main(c) === m)]);
+  shown = secs.flatMap(s => s[1]);
+  $("out").replaceChildren(...(shown.length ? secs.filter(s => s[1].length).map(([m, l]) => el("section", {}, el("h2", { textContent: m }), el("div", { className: "grid" }, ...l.map(card))))
+    : [el("p", { className: "empty", textContent: clips.length ? "맞는 컷이 없어요. 필터나 검색어를 줄여 보세요." : "아직 컷이 없어요." })]));
+  const p = new URLSearchParams(); if (tab) p.set("motion", tab); if (on.size) p.set("tags", [...on].join(",")); if (q) p.set("q", q);
+  history.replaceState(null, "", p.size ? `#${p}` : location.pathname + location.search);
+}
+for (const a of OTHER) $("axes").append(el("div", { className: "axis" }, el("b", { textContent: a.name }), ...a.tags.map(t => el("button", { className: "chip", textContent: t, onclick: () => { on.has(t) ? on.delete(t) : on.add(t); draw(); } }))));
+$("q").oninput = draw;
+if (location.protocol === "file:") $("out").textContent = "파일을 직접 열면 재생되지 않아요. 웹에 올린 주소로 열어 주세요.";
+else fetch("clips.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  clips = d.filter(c => /^[\w-]{11}$/.test(c.videoId) && c.end > c.start && Array.isArray(c.tags)); draw();
+}).catch(() => { $("out").textContent = "컷 목록을 불러오지 못했어요. 새로고침해 주세요."; });
+</script>
+</body>
+</html>
